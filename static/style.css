@@ -1030,11 +1030,11 @@ a {
 }
 
 .background.pattern-bg {
-  background: url(images/pattern-bg.png) no-repeat;
+  background: none no-repeat;
 }
 
 .background.normal-bg {
-  background: url(images/newsletter-image.png) no-repeat;
+  background: none no-repeat;
 }
 
 /* large text */
