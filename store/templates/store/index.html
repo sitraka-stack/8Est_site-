@@ -1,0 +1,792 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>8EST Tech — Accessoires tech à Antananarivo</title>
+  <meta name="description" content="8EST Tech : câbles, chargeurs 35W et accessoires MagSafe vérifiés à Antananarivo. Retrait sur rendez-vous, livraison dès 4.000 Ar et envoi en province.">
+  <meta name="keywords" content="8est tech, accessoires iphone, magsafe antananarivo, chargeur iphone tana, cable usb-c">
+  <meta name="author" content="8EST Tech">
+  <meta name="theme-color" content="#111111">
+  <meta property="og:title" content="8EST Tech — Accessoires tech à Antananarivo">
+  <meta property="og:description" content="Câbles, chargeurs 35W et accessoires MagSafe vérifiés avant chaque remise.">
+  <meta property="og:type" content="website">
+  <meta name="format-detection" content="telephone=no">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-KK94CHFLLe+nY2dmCWGMq91rCGa5gtU4mk92HdvYe+M/SXH301p5ILy+dN9+nJOZ"
+    crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css">
+  <link rel="stylesheet" href="{% static 'css/vendor.css' %}">
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink: #111111;
+      --muted: #5f6368;
+      --surface: #ffffff;
+      --soft: #f6f6f4;
+      --line: rgba(17, 17, 17, 0.12);
+      --wa: #128C7E;
+      --wa-hover: #0E6B5E;
+      --focus: #111111;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html { scroll-behavior: smooth; overflow-x: clip; }
+
+    body.homepage {
+      background: var(--surface);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: clip;
+    }
+
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+    .skip-link {
+      position: absolute; left: 1rem; top: -100px; z-index: 2000;
+      background: var(--ink); color: #fff; padding: .6rem 1rem;
+    }
+    .skip-link:focus { top: 1rem; }
+
+    section[id], footer[id] { scroll-margin-top: 108px; }
+
+    /* Barre de progression */
+    .scroll-progress {
+      position: fixed; top: 0; left: 0; width: 100%; height: 2px;
+      z-index: 1040; pointer-events: none;
+    }
+    .scroll-progress__bar {
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, var(--ink) 0%, var(--wa) 100%);
+      transform-origin: left center; transform: scaleX(0); will-change: transform;
+    }
+
+    /* Révélation au scroll */
+    [data-reveal] {
+      opacity: 0; transform: translateY(16px);
+      transition: opacity .65s var(--ease), transform .65s var(--ease);
+    }
+    [data-reveal].is-revealed { opacity: 1; transform: none; }
+
+    /* Retour en haut */
+    .back-to-top {
+      position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 1035;
+      width: 44px; height: 44px; display: inline-flex;
+      align-items: center; justify-content: center;
+      border: 1px solid var(--ink); background: rgba(255,255,255,.92);
+      backdrop-filter: blur(8px); color: var(--ink); cursor: pointer;
+      opacity: 0; visibility: hidden; transform: translateY(10px);
+      transition: opacity .28s ease, transform .28s var(--ease), visibility .28s ease,
+                  background-color .2s ease, color .2s ease;
+    }
+    .back-to-top.is-visible { opacity: 1; visibility: visible; transform: none; }
+    .back-to-top:hover,
+    .back-to-top:focus-visible {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--surface);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(17, 17, 17, 0.18);
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--soft); }
+    ::-webkit-scrollbar-thumb { background: rgba(17,17,17,.24); border-radius: 999px; border: 2px solid var(--soft); }
+
+    .font-display {
+      font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+      letter-spacing: -0.03em; line-height: 1.02;
+    }
+    .letter-spacing {
+      font-family: 'IBM Plex Mono', monospace; letter-spacing: .06em;
+    }
+
+    /* Navbar */
+    .navbar.sticky-top {
+      background: #fff !important; border-bottom: 1px solid var(--line) !important;
+      z-index: 1030; padding-top: .85rem; padding-bottom: .85rem;
+    }
+    .brand-logo { height: 100px; max-height: 90px; width: auto; max-width: 400px; display: block; object-fit: contain; }
+    .offcanvas-logo { height: 56px; width: auto; max-width: 260px; display: block; object-fit: contain; }
+    .footer-logo { height: 92px; max-height: 104px; width: auto; max-width: 380px; display: block; object-fit: contain; }
+
+    .navbar-nav .nav-link {
+      color: var(--ink) !important; font-size: .78rem; font-weight: 500;
+      letter-spacing: .08em; white-space: nowrap; padding: .35rem 0 !important;
+    }
+    .navbar-nav .nav-link:hover,
+    .navbar-nav .nav-link[aria-current="true"] { text-decoration: underline; text-underline-offset: 6px; }
+
+    @media (min-width: 992px) {
+      .navbar .offcanvas {
+        position: static !important; transform: none !important; visibility: visible !important;
+        background: transparent !important; border: 0 !important;
+        width: auto !important; height: auto !important; flex-grow: 1;
+      }
+      .navbar .offcanvas-header { display: none !important; }
+      .navbar .offcanvas-body { display: flex !important; align-items: center; padding: 0 !important; overflow: visible !important; }
+    }
+
+    /* Accueil */
+    #accueil {
+      position: relative;
+      background: var(--soft); padding-top: 28px; padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .svg-bg-grid {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: .55;
+    }
+
+    /* Spotlight */
+    .spotlight-section { position: relative; background: var(--surface); border-bottom: 1px solid var(--line); overflow: hidden; }
+    .spotlight-frame {
+      position: relative;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      padding: .75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .spotlight-frame::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px dashed rgba(17, 17, 17, 0.14);
+      pointer-events: none;
+    }
+    .spotlight-frame img {
+      position: relative;
+      z-index: 2;
+      display: block;
+      max-width: 100%;
+      width: auto;
+      height: auto;
+    }
+    .spotlight-product-title {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: .82rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: .09em;
+      color: var(--muted);
+      margin-bottom: .5rem;
+    }
+    .spotlight-hook {
+      position: relative;
+      margin: .35rem 0 1.25rem;
+      padding: 1.05rem 1.3rem;
+      background: var(--soft);
+      border-left: 4px solid var(--ink);
+      color: var(--ink);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.9rem, 4vw, 3.15rem);
+      font-weight: 700;
+      line-height: 1.03;
+      letter-spacing: -0.03em;
+      overflow: hidden;
+    }
+    .svg-hook-wave {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 220px;
+      height: 54px;
+      pointer-events: none;
+      opacity: .22;
+    }
+    .spotlight-price { font-family: 'Space Grotesk', sans-serif; font-variant-numeric: tabular-nums; }
+
+    /* Avantages */
+    .features { padding: 24px 0; border-bottom: 1px solid var(--line); }
+    .feature-box { border: 1px solid var(--line); background: var(--surface); height: 100%; padding: 1.4rem 1.1rem; }
+
+    /* Catalogue */
+    #catalogue { padding-top: 40px; padding-bottom: 44px; }
+    .carousel-shell { position: relative; }
+    .catalog-swiper { padding-bottom: 2.6rem; }
+    .catalog-swiper .swiper-slide { height: auto; }
+    .catalog-swiper .swiper-pagination-bullet-active { background: var(--ink); }
+
+    .carousel-nav-btn {
+      position: absolute; top: 132px; z-index: 10; width: 42px; height: 42px;
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+      transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+    }
+    .carousel-nav-btn:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .carousel-prev { left: -14px; }
+    .carousel-next { right: -14px; }
+
+    .product-item {
+      height: 100%; border: 1px solid var(--line); background: var(--surface);
+      display: flex; flex-direction: column;
+      transition: border-color .2s ease, transform .2s ease;
+    }
+    .product-item:hover { border-color: var(--ink); transform: translateY(-2px); }
+    .product-item.is-spotlight { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+
+    .product-image-wrap {
+      position: relative;
+      background: var(--soft);
+      padding: .35rem;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .product-image-wrap::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 14px;
+      height: 14px;
+      border-top: 1.5px solid rgba(17, 17, 17, 0.28);
+      border-right: 1.5px solid rgba(17, 17, 17, 0.28);
+      pointer-events: none;
+    }
+    .product-image {
+      position: relative;
+      z-index: 2;
+      max-width: 100%;
+      width: auto;
+      height: auto;
+      display: block;
+    }
+
+    .product-content { padding: .95rem 1.05rem 1.15rem; display: flex; flex-direction: column; flex-grow: 1; }
+
+    .bestseller-label {
+      display: inline-block; background: var(--ink); color: #fff;
+      font-family: 'IBM Plex Mono', monospace; font-size: .66rem; font-weight: 500;
+      letter-spacing: .08em; padding: .28rem .55rem; margin-bottom: .55rem;
+      text-transform: uppercase; width: fit-content;
+    }
+    .product-card-note {
+      display: inline-block; color: var(--muted); font-family: 'IBM Plex Mono', monospace;
+      font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; margin-bottom: .35rem;
+    }
+
+    .product-footer {
+      margin-top: auto; padding-top: .65rem; display: flex;
+      align-items: baseline; justify-content: space-between; gap: .5rem; flex-wrap: wrap;
+    }
+    .price-tag {
+      color: var(--ink); font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+      font-size: 1.05rem; font-variant-numeric: tabular-nums; text-decoration: none;
+    }
+    .price-tag .ariary { color: var(--muted); font-family: 'IBM Plex Mono', monospace; font-weight: 400; font-size: .8rem; }
+    .order-link {
+      font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+      color: var(--wa); text-decoration: none;
+    }
+    .order-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .product-item:hover .price-tag { color: var(--wa); }
+
+    /* Boutons WhatsApp */
+    .btn-whatsapp {
+      display: inline-flex; align-items: center; gap: .45rem;
+      background: var(--wa); color: #fff !important; padding: .58rem 1.1rem;
+      text-decoration: none; font-size: .78rem; font-weight: 600; letter-spacing: .06em;
+      border: 1px solid var(--wa); white-space: nowrap;
+      transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+    .btn-whatsapp:hover, .btn-whatsapp:focus-visible {
+      background: var(--wa-hover); border-color: var(--wa-hover);
+      box-shadow: 0 6px 16px rgba(18,140,126,.25);
+    }
+
+    /* Retrait & Livraison */
+    #retrait { position: relative; background: var(--soft); padding: 2.25rem 0; border-top: 1px solid var(--line); overflow: hidden; }
+    .svg-retrait-accent {
+      position: absolute;
+      right: -24px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 240px;
+      height: 160px;
+      pointer-events: none;
+      opacity: .18;
+    }
+    .delivery-card {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 1rem 1.15rem;
+      height: 100%;
+    }
+    .delivery-tag {
+      display: inline-block;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: .68rem;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      color: var(--muted);
+      margin-bottom: .35rem;
+    }
+
+    @media (max-width: 576px) {
+      .brand-logo { height: 52px; max-width: 245px; }
+      .footer-logo { height: 74px; max-width: 310px; }
+      .spotlight-frame { padding: .45rem; }
+      .product-image-wrap { padding: .2rem; }
+      .carousel-nav-btn { top: 96px; width: 36px; height: 36px; }
+      .carousel-prev { left: -6px; }
+      .carousel-next { right: -6px; }
+      .spotlight-hook { padding: .85rem 1rem; }
+      .back-to-top { right: .9rem; bottom: .9rem; width: 40px; height: 40px; }
+      #accueil { padding-top: 18px; }
+      .svg-retrait-accent { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      [data-reveal], [data-reveal].is-revealed { opacity: 1; transform: none; transition: none; }
+      .scroll-progress, .back-to-top { transition: none; }
+    }
+  </style>
+</head>
+
+{% with wa="https://wa.me/261341430422" %}
+<body class="homepage">
+
+  <a class="skip-link" href="#catalogue">Aller au catalogue</a>
+
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- ICÔNES SVG -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <defs>
+      <symbol id="facebook" viewBox="0 0 15 15">
+        <path fill="none" stroke="currentColor" d="M7.5 14.5a7 7 0 1 1 0-14a7 7 0 0 1 0 14Zm0 0v-8a2 2 0 0 1 2-2h.5m-5 4h5" />
+      </symbol>
+      <symbol id="instagram" viewBox="0 0 15 15">
+        <path fill="none" stroke="currentColor" d="M11 3.5h1M4.5.5h6a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-6a4 4 0 0 1-4-4v-6a4 4 0 0 1 4-4Zm3 10a3 3 0 1 1 0-6a3 3 0 0 1 0 6Z" />
+      </symbol>
+      <symbol id="whatsapp" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.33 4.95L2.05 22l5.25-1.38a9.93 9.93 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm0 18.07h-.01c-1.5 0-2.97-.4-4.25-1.16l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.3C3.73 7.4 7.5 3.63 12.04 3.63c2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.84c0 4.56-3.77 8.18-8.24 8.18Zm4.51-6.13c-.25-.12-1.46-.72-1.68-.8-.23-.08-.39-.12-.56.12-.17.25-.64.8-.78.96-.14.17-.29.19-.54.06-.25-.12-1.04-.38-1.98-1.21-.73-.65-1.23-1.46-1.37-1.7-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.42h-.48c-.17 0-.43.06-.66.31-.23.25-.86.84-.86 2.04 0 1.2.88 2.36 1 2.52.12.17 1.73 2.64 4.19 3.7.59.25 1.04.4 1.4.52.59.19 1.12.16 1.54.1.47-.07 1.46-.6 1.66-1.17.21-.58.21-1.08.14-1.18-.06-.11-.23-.17-.48-.29Z" />
+      </symbol>
+      <symbol id="calendar" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M19 4h-2V3a1 1 0 0 0-2 0v1H9V3a1 1 0 0 0-2 0v1H5a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3Zm1 15a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-7h16Zm0-9H4V7a1 1 0 0 1 1-1h2v1a1 1 0 0 0 2 0V6h6v1a1 1 0 0 0 2 0V6h2a1 1 0 0 1 1 1Z" />
+      </symbol>
+      <symbol id="shopping-bag" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+          <path d="M3.977 9.84A2 2 0 0 1 5.971 8h12.058a2 2 0 0 1 1.994 1.84l.803 10A2 2 0 0 1 18.833 22H5.167a2 2 0 0 1-1.993-2.16l.803-10Z" />
+          <path d="M16 11V6a4 4 0 0 0-4-4v0a4 4 0 0 0-4 4v5" />
+        </g>
+      </symbol>
+      <symbol id="check" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M18.71 7.21a1 1 0 0 0-1.42 0l-7.45 7.46l-3.13-3.14A1 1 0 1 0 5.29 13l3.84 3.84a1 1 0 0 0 1.42 0l8.16-8.16a1 1 0 0 0 0-1.47Z" />
+      </symbol>
+      <symbol id="arrow-cycle" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+          <path d="M22 12c0 6-4.39 10-9.806 10C7.792 22 4.24 19.665 3 16m-1-4C2 6 6.39 2 11.806 2C16.209 2 19.76 4.335 21 8" />
+          <path d="m7 17l-4-1l-1 4M17 7l4 1l1-4" />
+        </g>
+      </symbol>
+      <symbol id="arrow-left" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M17 11H9.41l3.3-3.29a1 1 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33a1 1 0 0 0 0 .76a1 1 0 0 0 .21.33l5 5a1 1 0 0 0 1.42 0a1 1 0 0 0 0-1.42L9.41 13H17a1 1 0 0 0 0-2Z" />
+      </symbol>
+      <symbol id="arrow-right" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M17.92 11.62a1 1 0 0 0-.21-.33l-5-5a1 1 0 0 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1 1 0 0 0 0 1.42a1 1 0 0 0 1.42 0l5-5a1 1 0 0 0 .21-.33a1 1 0 0 0 0-.76Z" />
+      </symbol>
+      <symbol id="arrow-up" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M12 5.41L5.7 11.7a1 1 0 0 0 1.42 1.42L11 9.24V19a1 1 0 0 0 2 0V9.24l3.88 3.88a1 1 0 0 0 1.42-1.42Z" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- NAVIGATION -->
+  <nav class="navbar navbar-expand-lg sticky-top" aria-label="Navigation principale">
+    <div class="container-fluid px-3 px-lg-4">
+      <a class="navbar-brand brand-mark" href="{% url 'home' %}" aria-label="8EST Tech, accueil">
+        <img src="{% static 'images/logo-8est.svg' %}" alt="8EST Tech" class="brand-logo" width="300" height="64">
+      </a>
+
+      <button class="navbar-toggler border-0 shadow-none" type="button"
+        data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar"
+        aria-controls="offcanvasNavbar" aria-label="Ouvrir le menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+        <div class="offcanvas-header border-bottom">
+          <div class="offcanvas-title m-0" id="offcanvasNavbarLabel">
+            <img src="{% static 'images/logo-8est.svg' %}" alt="8EST Tech" class="offcanvas-logo" width="250" height="56">
+          </div>
+          <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Fermer le menu"></button>
+        </div>
+
+        <div class="offcanvas-body">
+          <ul class="navbar-nav justify-content-end flex-grow-1 gap-2 gap-lg-4 align-items-lg-center">
+            <li class="nav-item"><a class="nav-link" href="#accueil">Accueil</a></li>
+            <li class="nav-item"><a class="nav-link" href="#catalogue">Catalogue</a></li>
+            <li class="nav-item"><a class="nav-link" href="#retrait">Retrait &amp; Livraison</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+            <li class="nav-item d-flex gap-3 mt-2 mt-lg-0">
+              <a href="https://www.facebook.com/share/1MivJhkE8p/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"
+                aria-label="Facebook 8EST Tech" class="nav-link p-0">
+                <svg width="16" height="16" viewBox="0 0 15 15" aria-hidden="true"><use href="#facebook"></use></svg>
+              </a>
+              <a href="https://www.instagram.com/8est.tech" target="_blank" rel="noopener noreferrer"
+                aria-label="Instagram 8EST Tech" class="nav-link p-0">
+                <svg width="16" height="16" viewBox="0 0 15 15" aria-hidden="true"><use href="#instagram"></use></svg>
+              </a>
+            </li>
+            <li class="nav-item mt-2 mt-lg-0">
+              <a class="btn-whatsapp" href="{{ wa }}?text=Bonjour%208EST%20Tech%2C%20je%20souhaite%20commander%20un%20accessoire." target="_blank" rel="noopener">
+                <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#whatsapp"></use></svg>
+                Commander
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ACCUEIL -->
+    <section id="accueil">
+      <svg class="svg-bg-grid" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <pattern id="techGrid" width="36" height="36" patternUnits="userSpaceOnUse">
+            <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#111111" stroke-opacity="0.06" stroke-width="1" />
+          </pattern>
+        </defs>
+        <rect width="1200" height="220" fill="url(#techGrid)" />
+      </svg>
+      <div class="container position-relative">
+        <div class="row justify-content-center">
+          <div class="col-lg-8 text-center">
+            <p class="small text-uppercase letter-spacing text-muted mb-2">Antananarivo · Vente à l'unité</p>
+            <h1 class="font-display display-4 mb-2">8EST — Tech Accessories</h1>
+            <p class="mb-0 text-secondary">
+              Câbles, chargeurs 35W et accessoires MagSafe vérifiés avant chaque remise.
+              Retrait sur rendez-vous, livraison dès 4.000 Ar et envoi en province.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPOTLIGHT -->
+    {% if hero_product %}
+    <section class="spotlight-section py-5" data-reveal aria-labelledby="spotlight-title">
+      <div class="container py-lg-2">
+        <div class="row align-items-center g-4 g-lg-5">
+          <div class="col-lg-6">
+            <div class="spotlight-frame text-center">
+              {% if hero_product.image %}
+              <img src="{{ hero_product.image.url }}" alt="{{ hero_product.name }}" loading="lazy">
+              {% endif %}
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <span class="bestseller-label">Best-seller</span>
+            <h2 id="spotlight-title" class="spotlight-product-title">{{ hero_product.name }}</h2>
+
+            <p class="spotlight-hook">
+              <svg class="svg-hook-wave" viewBox="0 0 220 54" aria-hidden="true">
+                <path d="M 0 42 Q 36 8, 72 34 T 144 26 T 220 14" fill="none" stroke="#111111" stroke-width="1.6" />
+                <line x1="0" y1="53" x2="220" y2="53" stroke="#111111" stroke-opacity="0.25" stroke-width="1" />
+              </svg>
+              <span class="position-relative">{{ hero_product.spotlight_tagline }}</span>
+            </p>
+
+            {% if hero_product.compatibility %}
+            <p class="lead fw-normal text-secondary mb-4">{{ hero_product.compatibility }}</p>
+            {% endif %}
+            <div class="d-flex flex-wrap align-items-baseline gap-3 mb-4 pb-3 border-bottom">
+              <span class="spotlight-price fs-2 fw-bold">{{ hero_product.formatted_price|default:hero_product.price }} Ar</span>
+              <span class="small text-uppercase letter-spacing text-muted">Disponible · Antananarivo</span>
+            </div>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="{{ hero_product.whatsapp_url|default:wa }}" target="_blank" rel="noopener"
+                class="btn-whatsapp px-4 py-3 text-uppercase">
+                <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#whatsapp"></use></svg>
+                Commander sur WhatsApp
+              </a>
+              <a href="#catalogue" class="btn btn-outline-dark rounded-0 px-4 py-3 text-uppercase small letter-spacing">
+                Voir le catalogue
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    {% endif %}
+
+    <!-- AVANTAGES -->
+    <section class="features" data-reveal aria-label="Nos engagements">
+      <div class="container">
+        <div class="row g-3">
+          <div class="col-6 col-lg-3">
+            <div class="feature-box text-center">
+              <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><use href="#calendar"></use></svg>
+              <h3 class="text-uppercase small letter-spacing mt-3 mb-1 fw-semibold">Lun · Sam</h3>
+              <p class="small text-muted mb-0">Livraison Tana dès 4.000 Ar (J-1).</p>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="feature-box text-center">
+              <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><use href="#shopping-bag"></use></svg>
+              <h3 class="text-uppercase small letter-spacing mt-3 mb-1 fw-semibold">Sur rendez-vous</h3>
+              <p class="small text-muted mb-0">Retrait confirmé via WhatsApp.</p>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="feature-box text-center">
+              <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"></use></svg>
+              <h3 class="text-uppercase small letter-spacing mt-3 mb-1 fw-semibold">Qualité testée</h3>
+              <p class="small text-muted mb-0">Charge et compatibilité vérifiées.</p>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="feature-box text-center">
+              <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-cycle"></use></svg>
+              <h3 class="text-uppercase small letter-spacing mt-3 mb-1 fw-semibold">Provinces</h3>
+              <p class="small text-muted mb-0">Envoi à charge + 4.000 Ar déplacement.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATALOGUE -->
+    <section id="catalogue" aria-labelledby="catalogue-title">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 pb-2 border-bottom">
+          <div>
+            <p class="small text-uppercase letter-spacing text-muted mb-1">À l'unité</p>
+            <h2 id="catalogue-title" class="font-display display-5 mb-0">Notre catalogue</h2>
+          </div>
+          <span class="small text-muted">Prix en Ariary</span>
+        </div>
+
+        {% if products %}
+        <div class="carousel-shell">
+          <div class="swiper catalog-swiper" aria-roledescription="carrousel">
+            <div class="swiper-wrapper">
+              {% for item in products|dictsortreversed:"is_featured" %}
+              <div class="swiper-slide">
+                <article class="product-item {% if item.price == 15999 %}is-spotlight{% endif %}">
+                  <div class="product-image-wrap">
+                    {% if item.image %}
+                    <img src="{{ item.image.url }}" alt="{{ item.name }}" class="product-image" loading="lazy">
+                    {% endif %}
+                  </div>
+
+                  <div class="product-content">
+                    {% if item.price == 15999 or item.is_featured %}
+                    <span class="bestseller-label">Best-seller</span>
+                    {% endif %}
+                    {% if item.badge %}
+                    <span class="product-card-note">{{ item.badge }}</span>
+                    {% endif %}
+
+                    <h3 class="text-uppercase fs-6 fw-semibold mt-1 mb-1">{{ item.name }}</h3>
+                    {% if item.compatibility %}
+                    <p class="small text-muted mb-2">{{ item.compatibility }}</p>
+                    {% endif %}
+
+                    <div class="product-footer">
+                      <span class="price-tag">{{ item.formatted_price|default:item.price }}<span class="ariary"> Ar</span></span>
+                      <a href="{{ item.whatsapp_url|default:wa }}" target="_blank" rel="noopener"
+                        class="order-link" aria-label="Commander {{ item.name }} sur WhatsApp">Commander →</a>
+                    </div>
+                  </div>
+                </article>
+              </div>
+              {% endfor %}
+            </div>
+            <div class="swiper-pagination"></div>
+          </div>
+
+          <button type="button" class="carousel-nav-btn carousel-prev" aria-label="Article précédent">
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-left"></use></svg>
+          </button>
+          <button type="button" class="carousel-nav-btn carousel-next" aria-label="Article suivant">
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-right"></use></svg>
+          </button>
+        </div>
+        {% else %}
+        <p class="text-muted">Aucun article disponible pour le moment.</p>
+        {% endif %}
+      </div>
+    </section>
+
+    <!-- RETRAIT ET LIVRAISON -->
+    <section id="retrait" data-reveal aria-labelledby="retrait-title">
+      <svg class="svg-retrait-accent" viewBox="0 0 240 160" aria-hidden="true">
+        <circle cx="140" cy="80" r="68" fill="none" stroke="#111111" stroke-width="1.2" />
+        <circle cx="140" cy="80" r="42" fill="none" stroke="#111111" stroke-width="1" stroke-dasharray="3 5" />
+        <line x1="0" y1="80" x2="240" y2="80" stroke="#111111" stroke-width="1" />
+      </svg>
+      <div class="container position-relative">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+          <div>
+            <h2 id="retrait-title" class="font-display h2 mb-1">Retrait &amp; Livraison</h2>
+            <p class="text-muted small mb-0">Organisation simple sur rendez-vous via WhatsApp.</p>
+          </div>
+          <a class="btn-whatsapp px-4 py-3 text-uppercase"
+            href="{{ wa }}?text=Bonjour%208EST%20Tech%2C%20je%20souhaite%20organiser%20un%20retrait%2C%20une%20livraison%20ou%20un%20envoi%20province."
+            target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#whatsapp"></use></svg>
+            Prendre rendez-vous
+          </a>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-md-4">
+            <div class="delivery-card">
+              <span class="delivery-tag">Sur rendez-vous</span>
+              <h3 class="h6 fw-semibold mb-1">Retrait</h3>
+              <p class="small text-muted mb-0">Uniquement sur rendez-vous après confirmation WhatsApp.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="delivery-card">
+              <span class="delivery-tag">Lun · Sam · J-1</span>
+              <h3 class="h6 fw-semibold mb-1">Livraison Antananarivo</h3>
+              <p class="small text-muted mb-0">À partir de <strong>4.000 Ar</strong> selon le secteur (commande la veille).</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="delivery-card">
+              <span class="delivery-tag">Expédition</span>
+              <h3 class="h6 fw-semibold mb-1">Envoi en province</h3>
+              <p class="small text-muted mb-0">À la charge du client + <strong>4.000 Ar</strong> de frais de déplacement (dépôt / remise).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="contact" class="border-top py-5 bg-white">
+    <div class="container">
+      <div class="row justify-content-between align-items-center g-4">
+        <div class="col-md-auto">
+          <img src="{% static 'images/logo-8est.svg' %}" alt="8EST Tech" class="footer-logo mb-2" width="360" height="92">
+          <p class="small text-muted mb-0">Above the Ordinary — Antananarivo</p>
+        </div>
+        <div class="col-md-auto d-flex flex-wrap gap-4 align-items-center">
+          <a href="{{ wa }}" target="_blank" rel="noopener" class="text-dark text-decoration-none d-inline-flex align-items-center gap-2">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#whatsapp"></use></svg>
+            +261 34 14 304 22 
+          </a>
+          <a href="tel:+261341430422"
+            class="text-dark text-decoration-none d-inline-flex align-items-center gap-2">
+              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                  <use href="#phone"></use>
+              </svg>
+              +261 34 14 304 22
+          </a>
+          <a href="tel:+261378223743"
+            class="text-dark text-decoration-none d-inline-flex align-items-center gap-2">
+              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                  <use href="#phone"></use>
+              </svg>
+              +261 37 82 237 43
+          </a>
+          <a href="https://www.facebook.com/share/1MivJhkE8p/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"
+            class="text-dark text-decoration-none d-inline-flex align-items-center gap-2">
+            <svg width="16" height="16" viewBox="0 0 15 15" aria-hidden="true"><use href="#facebook"></use></svg>
+            Facebook
+          </a>
+          <a href="https://www.instagram.com/8est.tech" target="_blank" rel="noopener noreferrer"
+            class="text-dark text-decoration-none d-inline-flex align-items-center gap-2">
+            <svg width="16" height="16" viewBox="0 0 15 15" aria-hidden="true"><use href="#instagram"></use></svg>
+            Instagram
+          </a>
+          <a href="#catalogue" class="text-dark text-decoration-none">Catalogue</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Retour en haut">
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-up"></use></svg>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-ENjdO4Dr2bkBIFxQpeoTz1HIcje39Wm4jDKdf19U8gI4ddQ3GYNS7NTKfAdVQSZe"
+    crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const swiperEl = document.querySelector(".catalog-swiper");
+      if (swiperEl && typeof Swiper !== "undefined") {
+        new Swiper(swiperEl, {
+          slidesPerView: 2,
+          spaceBetween: 16,
+          pagination: { el: ".catalog-swiper .swiper-pagination", clickable: true },
+          navigation: { nextEl: ".carousel-next", prevEl: ".carousel-prev" },
+          breakpoints: { 768: { slidesPerView: 3, spaceBetween: 24 } },
+        });
+      }
+
+      const progressBar = document.getElementById("scrollProgressBar");
+      const backToTopBtn = document.getElementById("backToTop");
+      let ticking = false;
+
+      const updateScrollUI = () => {
+        const y = window.scrollY;
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = maxScroll > 0 ? Math.min(Math.max(y / maxScroll, 0), 1) : 0;
+        if (progressBar) progressBar.style.transform = `scaleX(${ratio})`;
+        if (backToTopBtn) backToTopBtn.classList.toggle("is-visible", y > 320);
+        ticking = false;
+      };
+
+      window.addEventListener("scroll", () => {
+        if (!ticking) { window.requestAnimationFrame(updateScrollUI); ticking = true; }
+      }, { passive: true });
+      updateScrollUI();
+
+      if (backToTopBtn) {
+        backToTopBtn.addEventListener("click", () => {
+          window.scrollTo({ top: 0, behavior: prefersReduced ? "auto" : "smooth" });
+        });
+      }
+
+      const revealEls = document.querySelectorAll("[data-reveal]");
+      if (prefersReduced || !("IntersectionObserver" in window)) {
+        revealEls.forEach((el) => el.classList.add("is-revealed"));
+      } else {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-revealed");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+        revealEls.forEach((el) => observer.observe(el));
+      }
+    });
+  </script>
+</body>
+{% endwith %}
+</html>
